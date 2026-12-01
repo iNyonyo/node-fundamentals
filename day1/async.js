@@ -88,11 +88,16 @@ async function retry(fn, { attempts = 3, delayMs = 500 } = {}) {
 }
 
 function withTimeout(promise, ms) {
- // TODO (you): use Promise.race to reject with new Error('Timed out')
- // if promise does not settle within ms.
-    const newPromise = new Promise((reject) => setTimeout(() => {reject(new Error('Timed out'))}, ms));
+    let timer;
 
-    return Promise.race([promise, newPromise]);
+    const timeoutPromise = new Promise((_, reject) => {
+        timer = setTimeout(() => {
+            reject(new Error('Timed out'));
+        }, ms);
+    });
+
+    return Promise.race([promise, timeoutPromise])
+        .finally(() => clearTimeout(timer));
 }
 
 module.exports = { sleep, retry, withTimeout };
