@@ -1,6 +1,7 @@
 const http = require('http');
 const { Worker } = require('worker_threads');
 const path = require('path');
+const PORT = process.env.PORT || 3000;
 
 const server = http.createServer((req, res) => {
     const url = new URL(req.url, `http://${req.headers.host}`);
@@ -59,5 +60,5 @@ const server = http.createServer((req, res) => {
     }
 });
 
-server.listen(3000);
+server.listen(PORT);
 
