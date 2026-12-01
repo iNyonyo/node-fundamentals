@@ -5,3 +5,4 @@ day2/tmp/*.gz
 log-analyzer/data/*.log
 
 coverage/
+node_modules/
