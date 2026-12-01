@@ -1,5 +1,5 @@
 function parseLine(line) {
-    const parts = line.split(' ');
+    const parts = line.trim().split(/\s+/);
 
     if (parts.length !== 6 ){
         return null;
@@ -7,6 +7,12 @@ function parseLine(line) {
         const timestamp = parts[0];
 
         const level = parts[1];
+
+        const validLevels = ['INFO', 'WARN', 'ERROR'];
+
+        if (!validLevels.includes(level)) {
+            return null;
+        }
 
         const method = parts[2];
 
