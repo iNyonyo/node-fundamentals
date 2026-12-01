@@ -38,7 +38,12 @@ function createServer(analyzer) {
                     res.end(JSON.stringify(summary));
 
                 } catch (error) {
-                    res.statusCode = 500;
+                    if (error.code === 'ENOENT') {
+                        res.statusCode = 404;
+                    } else {
+                        res.statusCode = 500;
+                    }
+
                     res.end(JSON.stringify({ error: error.message }));
                     return;
                 }
