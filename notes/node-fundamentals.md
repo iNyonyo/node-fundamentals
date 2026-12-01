@@ -32,8 +32,9 @@ If process.nextTick() keeps scheduling itself forever, it starves the event loop
 
 **Answer:**
 
-A module runs only once because the runtime caches its evaluated exports after the first import. 
-exports = {} does not work because it only references module.exports. 
+A module runs only once because Node.js caches the module after its first execution. When the same module is imported again, Node.js reuses the cached result instead of executing the file again.
+
+`exports = {}` does not work because `exports` is initially a reference to `module.exports`. Reassigning `exports` to a new object only changes the local variable, not `module.exports`. Since `require()` returns `module.exports`, the new object is not exported.
 
 ---
 
