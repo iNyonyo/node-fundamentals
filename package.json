@@ -4,7 +4,9 @@
   "description": "A hands-on Node.js learning repository",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:coverage": "jest --coverage",
     "check:version": "node --version",
     "start": "node day1/runtime.js",
     "dev": "node --watch"
@@ -20,5 +22,9 @@
   "bugs": {
     "url": "https://github.com/iNyonyo/node-fundamentals/issues"
   },
-  "homepage": "https://github.com/iNyonyo/node-fundamentals#readme"
+  "homepage": "https://github.com/iNyonyo/node-fundamentals#readme",
+  "devDependencies": {
+    "jest": "^30.5.2",
+    "supertest": "^7.3.2"
+  }
 }
